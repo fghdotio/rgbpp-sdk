@@ -35,7 +35,7 @@ export interface RgbppTransferBtcParams {
   fromPubkey?: Hex;
   // The fee rate of the BTC transaction
   feeRate?: number;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   testnetType?: BTCTestnetType;
 
   // The minimum satoshi amount that can be declared in a BTC_UTXO.
@@ -45,7 +45,7 @@ export interface RgbppTransferBtcParams {
 export interface RgbppTransferTxParams {
   ckb: RgbppTransferCkbParams;
   btc: RgbppTransferBtcParams;
-  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet and CKB Testnet
+  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet/Testnet4 and CKB Testnet
   isMainnet: boolean;
 }
 
@@ -94,13 +94,13 @@ export interface RgbppTransferAllTxsParams {
     changeAddress?: string;
     // The fee rate of the BTC transactions, will use the fastest fee rate if not specified
     feeRate?: number;
-    // The BTC Testnet to use, supports "Testnet3" and "Signet", default value is "Testnet3",
+    // The BTC Testnet to use, supports "Testnet3", "Signet" and "Testnet4", default value is "Testnet3",
     // the param helps find the targeting version of rgbpp-lock script on CKB Testnet
     testnetType?: BTCTestnetType;
     // The minimum satoshi amount that can be declared in a BTC_UTXO.
     minUtxoSatoshi?: number;
   };
-  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet and CKB Testnet
+  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet/Testnet4 and CKB Testnet
   isMainnet: boolean;
 }
 

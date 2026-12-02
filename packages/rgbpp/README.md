@@ -92,7 +92,7 @@ const { transactions, summary } = await buildRgbppTransferAllTxs({
     // The fee rate of the BTC transactions, will use the fastest fee rate if not specified
     feeRate,
   },
-  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet and CKB Testnet
+  // True is for BTC and CKB Mainnet, false is for BTC Testnet3/Signet/Testnet4 and CKB Testnet
   isMainnet,
 });
 

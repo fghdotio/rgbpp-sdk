@@ -44,6 +44,7 @@ const leapSporeFromCkbToBtc = async ({
 // Please use your real BTC UTXO information on the BTC Testnet
 // BTC Testnet3: https://mempool.space/testnet
 // BTC Signet: https://mempool.space/signet
+// BTC Testnet4: https://mempool.space/testnet4
 leapSporeFromCkbToBtc({
   outIndex: 1,
   btcTxId: '448897515cf07b4ca0cd38af9806399ede55775b4c760b274ed2322121ed185f',

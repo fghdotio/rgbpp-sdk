@@ -50,6 +50,7 @@ const leapRusdFromCkbToBtc = async ({
 // Please use your real BTC UTXO information on the BTC Testnet
 // BTC Testnet3: https://mempool.space/testnet
 // BTC Signet: https://mempool.space/signet
+// BTC Testnet4: https://mempool.space/testnet4
 leapRusdFromCkbToBtc({
   outIndex: 4,
   btcTxId: '44de1b4e3ddaa95cc85cc8b1c60f3e439d343002f0c60980fb4c70841ee0c75e',

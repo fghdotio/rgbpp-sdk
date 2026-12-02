@@ -141,6 +141,39 @@ const TestnetInfo = {
     depType: 'code',
   } as CKBComponents.CellDep,
 
+  // The CKB testnet RGB++ deployment information for the BTC Testnet4 network
+  RgbppTestnet4LockScript: {
+    codeHash: '0x633d6d41e668c86960f85f50bcebbf59d08a281ced4ecf329e82ac6bda4d07ab',
+    hashType: 'type',
+    args: '',
+  } as CKBComponents.Script,
+
+  RgbppTestnet4LockDep: {
+    outPoint: { txHash: '0x0b22b592f5e873cb9084a682a1d86cb9fc2b48ecebb342dbe1077014c08c5ca4', index: '0x0' },
+    depType: 'code',
+  } as CKBComponents.CellDep,
+
+  RgbppTestnet4LockConfigDep: {
+    outPoint: { txHash: '0x0b22b592f5e873cb9084a682a1d86cb9fc2b48ecebb342dbe1077014c08c5ca4', index: '0x1' },
+    depType: 'code',
+  } as CKBComponents.CellDep,
+
+  BtcTimeTestnet4LockScript: {
+    codeHash: '0xa9899b3b247b0486e264e0b6a71714cd22eee237ea1d6f6276d102ddc993a6c6',
+    hashType: 'type',
+    args: '',
+  } as CKBComponents.Script,
+
+  BtcTimeTestnet4LockDep: {
+    outPoint: { txHash: '0x9a3f4c9f12579b433d2c1a821bf7a03512168a08860749b6b0717ea2a546026d', index: '0x0' },
+    depType: 'code',
+  } as CKBComponents.CellDep,
+
+  BtcTimeTestnet4LockConfigDep: {
+    outPoint: { txHash: '0x9a3f4c9f12579b433d2c1a821bf7a03512168a08860749b6b0717ea2a546026d', index: '0x1' },
+    depType: 'code',
+  } as CKBComponents.CellDep,
+
   UtxoAirdropBadgeTypeScript: {
     codeHash: '0xf5da9003e31fa9301a3915fe304de9bdb80524b5f0d8fc325fb699317998ee7a',
     hashType: 'type',
@@ -316,45 +349,84 @@ export const getXudtTypeScript = (isMainnet: boolean) =>
   isMainnet ? MainnetInfo.XUDTTypeScript : TestnetInfo.XUDTTypeScript;
 export const getXudtDep = (isMainnet: boolean) => (isMainnet ? MainnetInfo.XUDTTypeDep : TestnetInfo.XUDTTypeDep);
 
+const selectByBtcTestnet = <T>(
+  btcTestnetType: BTCTestnetType | undefined,
+  values: { testnet3: T; signet: T; testnet4: T },
+): T => {
+  switch (btcTestnetType) {
+    case 'Signet':
+      return values.signet;
+    case 'Testnet4':
+      return values.testnet4;
+    default:
+      return values.testnet3;
+  }
+};
+
 export const getRgbppLockScript = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.RgbppLockScript;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.RgbppSignetLockScript : TestnetInfo.RgbppLockScript;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.RgbppLockScript,
+    signet: TestnetInfo.RgbppSignetLockScript,
+    testnet4: TestnetInfo.RgbppTestnet4LockScript,
+  });
 };
 
 export const getRgbppLockDep = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.RgbppLockDep;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.RgbppSignetLockDep : TestnetInfo.RgbppLockDep;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.RgbppLockDep,
+    signet: TestnetInfo.RgbppSignetLockDep,
+    testnet4: TestnetInfo.RgbppTestnet4LockDep,
+  });
 };
 
 export const getRgbppLockConfigDep = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.RgbppLockConfigDep;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.RgbppSignetLockConfigDep : TestnetInfo.RgbppLockConfigDep;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.RgbppLockConfigDep,
+    signet: TestnetInfo.RgbppSignetLockConfigDep,
+    testnet4: TestnetInfo.RgbppTestnet4LockConfigDep,
+  });
 };
 
 export const getBtcTimeLockScript = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.BtcTimeLockScript;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.BtcTimeSignetLockScript : TestnetInfo.BtcTimeLockScript;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.BtcTimeLockScript,
+    signet: TestnetInfo.BtcTimeSignetLockScript,
+    testnet4: TestnetInfo.BtcTimeTestnet4LockScript,
+  });
 };
+
 export const getBtcTimeLockDep = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.BtcTimeLockDep;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.BtcTimeSignetLockDep : TestnetInfo.BtcTimeLockDep;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.BtcTimeLockDep,
+    signet: TestnetInfo.BtcTimeSignetLockDep,
+    testnet4: TestnetInfo.BtcTimeTestnet4LockDep,
+  });
 };
 
 export const getBtcTimeLockConfigDep = (isMainnet: boolean, btcTestnetType?: BTCTestnetType) => {
   if (isMainnet) {
     return MainnetInfo.BtcTimeLockConfigDep;
   }
-  return btcTestnetType === 'Signet' ? TestnetInfo.BtcTimeSignetLockConfigDep : TestnetInfo.BtcTimeLockConfigDep;
+  return selectByBtcTestnet(btcTestnetType, {
+    testnet3: TestnetInfo.BtcTimeLockConfigDep,
+    signet: TestnetInfo.BtcTimeSignetLockConfigDep,
+    testnet4: TestnetInfo.BtcTimeTestnet4LockConfigDep,
+  });
 };
 
 export const getUniqueTypeScript = (isMainnet: boolean) =>

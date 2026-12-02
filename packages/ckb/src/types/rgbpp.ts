@@ -28,7 +28,7 @@ export interface BtcTransferVirtualTxParams {
   transferAmount: bigint;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The noMergeOutputCells indicates whether the CKB outputs need to be merged. By default, the outputs will be merged.
   noMergeOutputCells?: boolean;
@@ -64,7 +64,7 @@ export interface BtcBatchTransferVirtualTxParams {
   rgbppReceivers: RgbppBtcAddressReceiver[];
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
 
   /*
@@ -158,7 +158,7 @@ export interface BtcTimeCellsParams {
   btcAssetsApi: BtcAssetsApi;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
 
   /*
@@ -202,7 +202,7 @@ export interface CkbJumpBtcVirtualTxParams {
   witnessLockPlaceholderSize?: number;
   // The CKB transaction fee rate, default value is 1100
   ckbFeeRate?: bigint;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
 
   /*
@@ -230,7 +230,7 @@ export interface BtcTimeCellStatusParams {
   ckbAddress: Address;
   // The BTC transaction id
   btcTxId: Hex;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
 }
 
@@ -254,7 +254,7 @@ export interface CkbBatchJumpBtcVirtualTxParams {
   witnessLockPlaceholderSize?: number;
   // The CKB transaction fee rate, default value is 1100
   ckbFeeRate?: bigint;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
 
   /*
@@ -306,7 +306,7 @@ export interface RgbppLaunchCkbVirtualTxParams {
   rgbppTokenInfo: RgbppTokenInfo;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;

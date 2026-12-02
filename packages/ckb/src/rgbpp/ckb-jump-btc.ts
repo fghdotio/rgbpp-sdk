@@ -25,7 +25,7 @@ import { addressToScript, getTransactionSize } from '@nervosnetwork/ckb-sdk-util
  * @param transferAmount The XUDT amount to be transferred
  * @param witnessLockPlaceholderSize(Optional)  The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional)  The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional)  The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional)  The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genCkbJumpBtcVirtualTx = async ({
   collector,
@@ -143,7 +143,7 @@ export const genCkbJumpBtcVirtualTx = async ({
  * @param rgbppReceivers The rgbpp receiver list which include toRgbppLockArgs and transferAmount
  * @param witnessLockPlaceholderSize(Optional)  The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional)  The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genCkbBatchJumpBtcVirtualTx = async ({
   collector,

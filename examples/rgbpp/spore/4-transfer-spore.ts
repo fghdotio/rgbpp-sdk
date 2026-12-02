@@ -71,6 +71,7 @@ const transferSpore = async ({ sporeRgbppLockArgs, toBtcAddress, sporeTypeArgs }
 // Please use your real BTC UTXO information on the BTC Testnet
 // BTC Testnet3: https://mempool.space/testnet
 // BTC Signet: https://mempool.space/signet
+// BTC Testnet4: https://mempool.space/testnet4
 
 // rgbppLockArgs: outIndexU32 + btcTxId
 transferSpore({

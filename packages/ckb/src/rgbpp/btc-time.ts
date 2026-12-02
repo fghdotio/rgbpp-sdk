@@ -41,7 +41,7 @@ export const buildBtcTimeUnlockWitness = (btcTxProof: Hex): Hex => {
  * @param btcTimeCells The BTC time cells of xUDT
  * @param btcAssetsApi BTC Assets Api
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const buildBtcTimeCellsSpentTx = async ({
   btcTimeCells,

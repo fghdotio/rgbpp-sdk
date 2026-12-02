@@ -54,7 +54,7 @@ import { addressToScript, bytesToHex, getTransactionSize } from '@nervosnetwork/
  * @param clusterRgbppLockArgs The cluster rgbpp cell lock script args whose data structure is: out_index | bitcoin_tx_id
  * @param sporeDataList The spore's data list, including name and description.
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genCreateSporeCkbVirtualTx = async ({
   collector,
@@ -294,7 +294,7 @@ export const appendIssuerCellToSporesCreate = async ({
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genTransferSporeCkbVirtualTx = async ({
   collector,

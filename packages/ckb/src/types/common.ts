@@ -3,4 +3,4 @@ export type U32 = bigint;
 export type Address = string;
 export type Capacity = bigint;
 
-export type BTCTestnetType = 'Testnet3' | 'Signet';
+export type BTCTestnetType = 'Testnet3' | 'Signet' | 'Testnet4';

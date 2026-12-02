@@ -50,7 +50,7 @@ export interface BtcTransferVirtualTxResult {
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param noMergeOutputCells(Optional) The noMergeOutputCells indicates whether the CKB outputs need to be merged. By default, the outputs will be merged.
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genBtcTransferCkbVirtualTx = async ({
   collector,
@@ -88,7 +88,7 @@ interface BtcJumpCkbVirtualTxResult {
  * @param transferAmount The XUDT amount to be transferred
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genBtcJumpCkbVirtualTx = async ({
   collector,
@@ -116,7 +116,7 @@ The method `genCkbJumpBtcVirtualTx` can generate a CKB transaction for RGB++ xUD
  * @param transferAmount The XUDT amount to be transferred
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genCkbJumpBtcVirtualTx = async ({
   collector,
@@ -151,7 +151,7 @@ export interface SporeCreateVirtualTxResult {
  * @param clusterRgbppLockArgs The cluster rgbpp cell lock script args whose data structure is: out_index | bitcoin_tx_id
  * @param sporeDataList The spore's data list, including name and description.
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genCreateSporeCkbVirtualTx = async ({
   collector,
@@ -188,7 +188,7 @@ export interface SporeTransferVirtualTxResult {
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genTransferSporeCkbVirtualTx = async ({
   collector,
@@ -228,7 +228,7 @@ export interface SporeLeapVirtualTxResult {
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genLeapSporeFromBtcToCkbVirtualTx = async ({
   collector,
@@ -256,7 +256,7 @@ The method `genLeapSporeFromCkbToBtcRawTx` can generate a CKB transaction for RG
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4
  */
 export const genLeapSporeFromCkbToBtcRawTx = async ({
   collector,

@@ -84,6 +84,7 @@ const prepareLaunchCell = async ({
 // Please use your real BTC UTXO information on the BTC Testnet
 // BTC Testnet3: https://mempool.space/testnet
 // BTC Signet: https://mempool.space/signet
+// BTC Testnet4: https://mempool.space/testnet4
 prepareLaunchCell({
   outIndex: 1,
   btcTxId: 'c1f7fe5d4898194ed8ee5a38597cd28c7981e32e0e6aeb770f3f1b87df21434c',

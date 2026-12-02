@@ -13,7 +13,7 @@ export interface CreateClusterCkbVirtualTxParams {
   clusterData: RawClusterData;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;
@@ -49,7 +49,7 @@ export interface CreateSporeCkbVirtualTxParams {
   sporeDataList: RawSporeData[];
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;
@@ -126,7 +126,7 @@ export interface TransferSporeCkbVirtualTxParams {
   sporeTypeBytes: Hex;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;
@@ -168,7 +168,7 @@ export interface LeapSporeFromBtcToCkbVirtualTxParams {
   toCkbAddress: Address;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;
@@ -195,7 +195,7 @@ export interface LeapSporeFromCkbToBtcVirtualTxParams {
   sporeTypeBytes: Hex;
   // True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet
   isMainnet: boolean;
-  // The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+  // The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
   btcTestnetType?: BTCTestnetType;
   // The WitnessArgs.lock placeholder bytes array size and the default value is 5000
   witnessLockPlaceholderSize?: number;

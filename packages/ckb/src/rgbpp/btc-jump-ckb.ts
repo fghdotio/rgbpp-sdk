@@ -37,7 +37,7 @@ import { addressToScript } from '@nervosnetwork/ckb-sdk-utils';
  * @param toCkbAddress The receiver ckb address
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  * @param btcConfirmationBlocks(Optional) The BTC confirmation blocks for BTC Time lock args
  */
 export const genBtcJumpCkbVirtualTx = async ({

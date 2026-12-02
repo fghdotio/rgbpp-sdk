@@ -14,11 +14,15 @@ export interface CellDepsObject {
     mainnet: CKBComponents.CellDep;
     testnet: CKBComponents.CellDep;
     signet: CKBComponents.CellDep;
+    // Optional until the typeid-contract-cell-deps service publishes it; the SDK constant is used when absent
+    testnet4?: CKBComponents.CellDep;
   };
   btcTime: {
     mainnet: CKBComponents.CellDep;
     testnet: CKBComponents.CellDep;
     signet: CKBComponents.CellDep;
+    // Optional until the typeid-contract-cell-deps service publishes it; the SDK constant is used when absent
+    testnet4?: CKBComponents.CellDep;
   };
   xudt: {
     testnet: CKBComponents.CellDep;
@@ -94,11 +98,16 @@ export const fetchTypeIdCellDeps = async (
 
   if (selected.rgbpp === true) {
     if (cellDepsObj?.rgbpp) {
-      const { signet, testnet, mainnet } = cellDepsObj.rgbpp;
-      if (btcTestnetType === 'Signet') {
+      const { signet, testnet, testnet4, mainnet } = cellDepsObj.rgbpp;
+      if (isMainnet) {
+        rgbppLockDep = mainnet;
+      } else if (btcTestnetType === 'Signet') {
         rgbppLockDep = signet;
+      } else if (btcTestnetType === 'Testnet4') {
+        // Never fall back to the `testnet` key: it holds the BTC Testnet3 deployment
+        rgbppLockDep = testnet4 ?? rgbppLockDep;
       } else {
-        rgbppLockDep = isMainnet ? mainnet : testnet;
+        rgbppLockDep = testnet;
       }
     }
     // RGB++ config cell is deployed together with the RGB++ lock contract
@@ -122,11 +131,16 @@ export const fetchTypeIdCellDeps = async (
 
   if (selected.btcTime === true) {
     if (cellDepsObj?.btcTime) {
-      const { signet, testnet, mainnet } = cellDepsObj.btcTime;
-      if (btcTestnetType === 'Signet') {
+      const { signet, testnet, testnet4, mainnet } = cellDepsObj.btcTime;
+      if (isMainnet) {
+        btcTimeDep = mainnet;
+      } else if (btcTestnetType === 'Signet') {
         btcTimeDep = signet;
+      } else if (btcTestnetType === 'Testnet4') {
+        // Never fall back to the `testnet` key: it holds the BTC Testnet3 deployment
+        btcTimeDep = testnet4 ?? btcTimeDep;
       } else {
-        btcTimeDep = isMainnet ? mainnet : testnet;
+        btcTimeDep = testnet;
       }
     }
     // BTC Time config cell is deployed together with the BTC Time lock contract

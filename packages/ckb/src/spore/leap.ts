@@ -50,7 +50,7 @@ import { unpackToRawSporeData } from '@spore-sdk/core';
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
  * @param witnessLockPlaceholderSize(Optional) The WitnessArgs.lock placeholder bytes array size and the default value is 5000
  * @param ckbFeeRate(Optional) The CKB transaction fee rate, default value is 1100
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const genLeapSporeFromBtcToCkbVirtualTx = async ({
   collector,
@@ -152,7 +152,7 @@ export const genLeapSporeFromBtcToCkbVirtualTx = async ({
  * @param btcTimeCells The BTC time cells of spore
  * @param btcAssetsApi BTC Assets Api
  * @param isMainnet True is for BTC and CKB Mainnet, false is for BTC and CKB Testnet(see btcTestnetType for details about BTC Testnet)
- * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3 and Signet, default value is Testnet3
+ * @param btcTestnetType(Optional) The Bitcoin Testnet type including Testnet3, Signet and Testnet4, default value is Testnet3
  */
 export const buildSporeBtcTimeCellsSpentTx = async ({
   btcTimeCells,

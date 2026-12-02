@@ -26,9 +26,10 @@ Update the configuration values:
 # The network includes testnet and mainnet, the default value is testnet
 NETWORK=testnet  # or mainnet
 
-# The Bitcoin Testnet type includs Testnet3 and Signet, the default value is Signet
+# The Bitcoin Testnet type includes Testnet3, Signet and Testnet4, the default value is Signet
 # Testnet3: https://mempool.space/testnet
 # Signet: https://mempool.space/signet
+# Testnet4: https://mempool.space/testnet4
 BTC_TESTNET_TYPE=Signet
 
 # CKB node url which should match NETWORK

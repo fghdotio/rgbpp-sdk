@@ -230,7 +230,7 @@ export const replaceLockArgsWithRealBtcTxId = (lockArgs: Hex, txId: Hex): Hex =>
   return `0x${remove0x(lockArgs).substring(0, argsLength - BTC_TX_ID_SIZE)}${remove0x(reverseHex(txId))}`;
 };
 
-const BTC_TESTNETS: BTCTestnetType[] = ['Testnet3', 'Signet'];
+const BTC_TESTNETS: BTCTestnetType[] = ['Testnet3', 'Signet', 'Testnet4'];
 const isLockEqual = (lock1: CKBComponents.Script, lock2: CKBComponents.Script) =>
   lock1.codeHash === lock2.codeHash && lock1.hashType === lock2.hashType;
 
